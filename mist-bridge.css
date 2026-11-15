@@ -55,3 +55,27 @@ body[data-expanded=true] .brand small,body[data-expanded=true] .story h1,body[da
 body[data-expanded=true] header{height:54px;flex-shrink:0;padding-top:4px;padding-bottom:4px}
 @media(max-width:700px){header{gap:6px;padding-left:10px;padding-right:10px;flex-shrink:0}.brand{min-width:0;flex:1}.brand b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}.brand small{font-size:5px;letter-spacing:.5px}.money{flex-shrink:0;padding-left:6px}.money b{font-size:13px}header>a{font-size:22px}#pause{flex:0 0 40px;padding:8px}#fullscreen{margin-left:0}}
 @media(max-height:500px) and (orientation:landscape){body[data-expanded=true] header{height:50px;padding-top:2px;padding-bottom:2px}}
+/* Short landscape screens: keep the workbench beside, not below, the gorge. */
+@media (min-width:600px) and (max-height:600px) and (orientation:landscape){
+ body{display:grid;grid-template-columns:minmax(0,1fr) clamp(208px,26vw,250px);grid-template-rows:50px minmax(0,1fr)}
+ header,body[data-expanded=true] header{grid-column:1 / -1;grid-row:1;height:50px;padding:2px 14px;gap:12px}
+ .brand{min-width:0;flex:1}.brand small,#level{display:none}.brand b{font-size:18px}.money b{font-size:16px}
+ main{grid-column:1;grid-row:2;width:100%;height:100%;min-width:0}
+ footer{grid-column:2;grid-row:2;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:center;gap:5px;padding:6px;min-width:0;min-height:0;overflow-y:auto;border-top:0;border-left:1px solid #bba46c66;box-shadow:-5px 0 18px #112d3a33}
+ .trials{display:flex;flex-direction:column;flex:0 0 auto;gap:4px}
+ .trials button{display:flex;align-items:center;justify-content:space-between;min-height:34px;padding:4px 6px;gap:3px}
+ .trials span{font-size:10px}.trials small{font-size:7px;margin:0;white-space:nowrap}
+ .materials{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;flex:0 0 auto}
+ .materials button{min-height:40px;padding:3px;justify-content:center}.materials span{font-size:9px}.materials i,.materials small{display:none}
+ .editor-tools{width:100%;display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px;flex:0 0 auto}
+ .editor-tools>button,.grid-toggle{min-height:34px;padding:4px;font-size:10px}.editor-tools .precise{display:none}
+ .actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;margin:0;gap:4px;flex:0 0 auto}
+ .actions>button{min-width:0;min-height:36px;padding:5px;font-size:12px}#run{grid-column:1 / -1;min-height:42px;padding:6px;font-size:12px;white-space:normal}
+ .help,#bays,.story h1,.story p{display:none}.story{top:6px;left:10px;max-width:calc(100% - 92px)}
+ #route{min-height:32px;max-width:100%;font-size:9px;letter-spacing:.3px;padding:4px 18px 4px 7px}
+ #weather{top:6px;right:10px;min-height:34px;padding:4px 6px;font-size:10px}
+ .telemetry{left:10px;right:10px;bottom:5px;max-width:none;display:flex;flex-direction:row;align-items:flex-end;font-size:9px;gap:6px}.telemetry span{max-width:72%}.telemetry b{font-size:8px;flex-shrink:0}
+}
+@media (min-width:600px) and (max-height:360px) and (orientation:landscape){
+ footer{gap:4px;padding:4px}.trials button{min-height:30px}.materials button{min-height:34px}.editor-tools>button,.grid-toggle{min-height:30px}.actions>button{min-height:32px}#run{min-height:36px}
+}
