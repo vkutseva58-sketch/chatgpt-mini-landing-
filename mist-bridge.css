@@ -45,3 +45,13 @@ dialog{max-height:calc(100dvh - 24px);overflow-y:auto}@media(prefers-reduced-mot
 .trials [aria-pressed=true] span{color:#ffe4ab}
 @media(max-width:700px){.trials span{font-size:10px}.trials small{font-size:8px}.trials button{padding:5px 7px}.trials{gap:5px}footer{gap:6px}.help{font-size:7px}.story h1{font-size:23px}}
 @media(max-height:500px) and (orientation:landscape){.trials{grid-column:1 / 3;grid-row:1;gap:5px}.trials button{display:flex;align-items:center;justify-content:space-between;min-height:30px;padding:3px 8px}.trials span{font-size:10px}.trials small{font-size:8px;margin:0}.materials{grid-row:2}.editor-tools{grid-row:3}.actions{grid-row:2 / 4}.telemetry{bottom:5px}}
+
+/* Fullscreen retains every gameplay control and respects device cutouts. */
+body{padding-top:env(safe-area-inset-top);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+#fullscreen{flex:0 0 44px;width:44px;height:44px;padding:10px;display:grid;place-items:center}
+#fullscreen svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#fullscreen[aria-pressed=true]{color:#ffe0a1;border-color:#e4c68d;background:#39574e}
+body[data-expanded=true] .brand small,body[data-expanded=true] .story h1,body[data-expanded=true] .story p,body[data-expanded=true] .help{display:none}
+body[data-expanded=true] header{height:54px;flex-shrink:0;padding-top:4px;padding-bottom:4px}
+@media(max-width:700px){header{gap:6px;padding-left:10px;padding-right:10px;flex-shrink:0}.brand{min-width:0;flex:1}.brand b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:15px}.brand small{font-size:5px;letter-spacing:.5px}.money{flex-shrink:0;padding-left:6px}.money b{font-size:13px}header>a{font-size:22px}#pause{flex:0 0 40px;padding:8px}#fullscreen{margin-left:0}}
+@media(max-height:500px) and (orientation:landscape){body[data-expanded=true] header{height:50px;padding-top:2px;padding-bottom:2px}}
