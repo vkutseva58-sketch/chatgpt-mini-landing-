@@ -12,7 +12,7 @@ with sync_playwright() as p:
   page=b.new_page(viewport={'width':w,'height':h},has_touch=True);page.add_init_script('window.requestAnimationFrame=()=>0');page.on('pageerror',lambda e:errors.append(str(e)))
   def route(r):
    f=ROOT/urlparse(r.request.url).path.lstrip('/');r.fulfill(path=str(f)) if f.is_file() else r.fulfill(status=200,body='')
-  page.route('**/*',route);page.goto('http://localhost/mist-bridge.html')
+  page.route('**/*',route);page.goto('http://localhost/mist-bridge.html');page.click('[data-trial="1"]')
   def tap(i):
    pt=page.evaluate('(i)=>bridgeTest.screen(i)',i);page.touchscreen.tap(pt['x'],pt['y'])
   # Drawing a long road creates a continuous path and a single undo entry.
@@ -49,7 +49,7 @@ with sync_playwright() as p:
   print(w,h,'PASS touch drawing, custom nodes, draft, undo, road validation, survey, pause, collapse, layout')
   page.close()
  # Structural edge cases through debug API, with exact assertions.
- page=b.new_page();page.add_init_script('window.requestAnimationFrame=()=>0');page.route('**/*',route);page.goto('http://localhost/mist-bridge.html')
+ page=b.new_page();page.add_init_script('window.requestAnimationFrame=()=>0');page.route('**/*',route);page.goto('http://localhost/mist-bridge.html');page.click('[data-trial="1"]')
  result=page.evaluate('''()=>{const t=bridgeTest; t.addMember(7,8,'road');t.addMember(7,8,'steel');if(t.state().members.length!==2)throw Error('layers');const spent=t.state().spent;const n=t.addNode({x:400,y:350});if(t.state().members.length!==4||t.state().spent!==spent)throw Error('split');if(t.nodes[n].fixed)throw Error('floating anchor');if(t.addMember(0,7,'road'))throw Error('vertical road');t.reset(true);t.material('road');if(t.connectPoints({id:7}, {x:440,y:190}))throw Error('steep road');if(t.nodes.length!==21||t.state().members.length)throw Error('atomic rollback');t.addMember(7,9,'road');t.addMember(10,13,'road');t.run();if(t.state().mode!=='build')throw Error('gap accepted');return 'PASS layers, splitting without charge, floating nodes, steep road rejection, rollback and disconnected path'}''')
  print(result)
  for level in range(3):
